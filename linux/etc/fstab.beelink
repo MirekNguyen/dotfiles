@@ -1,0 +1,1 @@
+//192.168.1.100/ext-storage /mnt/beelink/ext-storage cifs credentials=/etc/samba/credentials/beelink,uid=1000,gid=1000,vers=3.1.1,nosuid,nodev,_netdev,nofail,x-systemd.automount,x-systemd.mount-timeout=15s,x-gvfs-show,x-gvfs-name=Beelink 0 0

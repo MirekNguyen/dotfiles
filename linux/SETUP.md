@@ -116,6 +116,24 @@ fi
 
 ## 4. User and shell
 
+### Home NAS
+
+Open **Beelink** in Files or `/mnt/beelink/ext-storage` in Yazi. systemd mounts
+the SMB share on first access after boot; `shared/` and `media/` are inside.
+The tracked `linux/etc/fstab.beelink` is the NAS entry only, not a replacement
+for the machine's `/etc/fstab`. To provision from the repo root:
+
+```sh
+sudo bash linux/scripts/beelink-credentials.sh
+sudo mkdir -p /mnt/beelink/ext-storage
+grep -qxFf linux/etc/fstab.beelink /etc/fstab || sudo tee -a /etc/fstab < linux/etc/fstab.beelink >/dev/null
+sudo systemctl daemon-reload
+sudo systemctl start 'mnt-beelink-ext\x2dstorage.automount'
+```
+
+The credential helper writes `/etc/samba/credentials/beelink` as root, mode
+`0600`. Rerun it if the Samba password changes. Credentials never go in Git.
+
 ### App credentials (GNOME Keyring)
 
 `gnome-keyring` in `linux/packages.txt` provides the Secret Service for AFFiNE.
