@@ -59,6 +59,7 @@ awww                          # wallpaper with transitions, see scripts/wallpape
 rofi-calc                     # Calc tab in the launcher
 imagemagick                   # wallpaper thumbnails for the launcher
 darkman                       # light/dark theme by sunrise and sunset
+gnome-keyring                 # Secret Service for apps such as AFFiNE
 
 # --- Fonts -------------------------------------------------------------------
 otf-font-awesome              # waybar icons

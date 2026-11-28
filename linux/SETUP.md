@@ -95,12 +95,13 @@ from another machine on the LAN with
 
 ## 3. Login straight into Hyprland
 
-Auto login on tty1: `sudo systemctl edit getty@tty1` and add
+Keep tty1 autologin so Hyprland and Sunshine start unattended after a reboot.
+From the repo root, install the tracked getty override:
 
-```ini
-[Service]
-ExecStart=
-ExecStart=-/sbin/agetty --autologin binh --noclear %I $TERM
+```sh
+sudo install -Dm644 linux/etc/systemd/system/getty@tty1.service.d/override.conf \
+  /etc/systemd/system/getty@tty1.service.d/override.conf
+sudo systemctl daemon-reload
 ```
 
 Hyprland then starts from the login shell on tty1. fish does it through
@@ -114,6 +115,19 @@ fi
 ```
 
 ## 4. User and shell
+
+### App credentials (GNOME Keyring)
+
+`gnome-keyring` in `linux/packages.txt` provides the Secret Service for AFFiNE.
+Arch enables its user socket on installation. Keep the default socket activation;
+tty1 autologin supplies no password to PAM, so unlocking is interactive. On first
+use, create the default keyring with a non-empty password. Unlock it when an app
+first needs it after login. The password and keyring contents stay outside Git.
+
+To verify AFFiNE, fully quit it, reopen it, sign in, then quit and reopen it
+again. The account should stay signed in.
+
+### Shell
 
 ```sh
 chsh -s /usr/bin/fish
