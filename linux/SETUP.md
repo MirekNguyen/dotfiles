@@ -122,9 +122,11 @@ fi
 Stow `linux/config/affine-flags.conf` with the other desktop configs: Electron 39
 defaults to `basic_text` on Hyprland, which AFFiNE rejects for saving sessions.
 Arch enables its user socket on installation. Keep the default socket activation;
-tty1 autologin supplies no password to PAM, so unlocking is interactive. On first
-use, create the default keyring with a non-empty password. Unlock it when an app
-first needs it after login. The password and keyring contents stay outside Git.
+tty1 autologin supplies no password to PAM. For unattended use on this desktop,
+create the default keyring with a blank password. For an existing keyring, use
+**Change Password**, enter the current password, leave the new password blank,
+and confirm unencrypted storage. This keeps its contents but removes encryption
+at rest for all secrets in that keyring. Never put the keyring itself in Git.
 
 To verify AFFiNE, fully quit it, reopen it, sign in, then quit and reopen it
 again. The account should stay signed in.
