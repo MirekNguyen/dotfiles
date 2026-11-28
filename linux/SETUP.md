@@ -120,19 +120,31 @@ fi
 
 Open **Beelink** in Files or `/mnt/beelink/ext-storage` in Yazi. systemd mounts
 the SMB share on first access after boot; `shared/` and `media/` are inside.
-The tracked `linux/etc/fstab.beelink` is the NAS entry only, not a replacement
-for the machine's `/etc/fstab`. To provision from the repo root:
+Create `/etc/samba/credentials/beelink` as `root:root` with mode `0600`.
+On a fresh install:
 
 ```sh
-sudo bash linux/scripts/beelink-credentials.sh
+sudo mkdir -p /etc/samba/credentials
+sudo install -m 0600 /dev/null /etc/samba/credentials/beelink
+sudoedit /etc/samba/credentials/beelink
+```
+
+Enter these two lines, replacing the placeholder with the Samba password:
+
+```ini
+username=binh
+password=<NAS password>
+```
+
+If the password changes, edit the same file with `sudoedit`. Keep it outside Git.
+From the repo root, add just the NAS entry to `/etc/fstab`:
+
+```sh
 sudo mkdir -p /mnt/beelink/ext-storage
 grep -qxFf linux/etc/fstab.beelink /etc/fstab || sudo tee -a /etc/fstab < linux/etc/fstab.beelink >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl start 'mnt-beelink-ext\x2dstorage.automount'
 ```
-
-The credential helper writes `/etc/samba/credentials/beelink` as root, mode
-`0600`. Rerun it if the Samba password changes. Credentials never go in Git.
 
 ### App credentials (GNOME Keyring)
 
