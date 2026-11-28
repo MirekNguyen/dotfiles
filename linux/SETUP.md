@@ -119,6 +119,8 @@ fi
 ### App credentials (GNOME Keyring)
 
 `gnome-keyring` in `linux/packages.txt` provides the Secret Service for AFFiNE.
+Stow `linux/config/affine-flags.conf` with the other desktop configs: Electron 39
+defaults to `basic_text` on Hyprland, which AFFiNE rejects for saving sessions.
 Arch enables its user socket on installation. Keep the default socket activation;
 tty1 autologin supplies no password to PAM, so unlocking is interactive. On first
 use, create the default keyring with a non-empty password. Unlock it when an app
