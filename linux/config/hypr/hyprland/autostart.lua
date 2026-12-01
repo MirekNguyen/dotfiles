@@ -25,7 +25,8 @@
 hl.on("hyprland.start", function()
     hl.exec_cmd("pkill -x xremap; xremap --watch=device,config " ..
         os.getenv("HOME") .. "/.config/dotfiles/linux/xremap/config.yml")
-    hl.exec_cmd("pkill -x waybar; waybar")
+    -- start-waybar.sh restarts waybar when it loses its workspace buttons.
+    hl.exec_cmd("pkill -f '^bash .*start-waybar.sh'; pkill -x waybar; bash ~/.config/dotfiles/linux/scripts/start-waybar.sh")
     -- swaync and swayosd are GTK4, which registers every surface with the
     -- ext-background-effect protocol. Hyprland then ignores the blur layer
     -- rules for them, so the glass was plain see-through. Hiding the protocol
