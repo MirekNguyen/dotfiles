@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Monitor brightness over DDC/CI in 5% steps. Usage: brightness.sh up|down
-# Started on key press, steps until the key is released (keybinds.lua kills it).
+# display.lua stops the loop on key release.
 set -u
 
 for pid in $(pgrep -f "brightness.sh (up|down)"); do

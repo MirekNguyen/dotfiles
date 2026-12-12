@@ -1,0 +1,14 @@
+{
+  "custom/media": {
+    "format": "{}",
+    "max-length": 45,
+    "interval": 2,
+    "exec": "playerctl metadata --format '󰎆  {{artist}} – {{title}}' 2>/dev/null || true",
+    "escape": true,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ window = \"class:Spotify\" })'",
+    "on-click-right": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous",
+    "tooltip": false
+  }
+}

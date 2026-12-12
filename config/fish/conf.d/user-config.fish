@@ -20,6 +20,9 @@ alias psql 'psql-17'
 alias pc 'wake-pc; /Applications/BetterDisplay.app/Contents/MacOS/BetterDisplay set -UUID=8C15F480-4D22-4376-8053-24EC3E9B5C03 -ddc -vcp=inputSelect -value=17'
 
 # ssh, mount
+if test (uname) = Linux
+    set -p fish_function_path "$HOME/.config/dotfiles/config/fish/functions"
+end
 alias sshlx 'ssh-servers.sh "$HOME"/.local/secrets/work-servers.json'
 alias sshs 'ssh-servers.sh "$HOME"/.local/secrets/home-servers.json'
 alias mnt 'smb-servers.sh "$HOME"/.local/secrets/smb-servers.json'

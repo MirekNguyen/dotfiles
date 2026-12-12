@@ -40,8 +40,9 @@ If unsure whether something persists, ask.
 
 - Prefer a small, plain function over configurable or clever code. Don't add
   guards, fallbacks or abstractions for cases that don't happen.
-- Group config by feature. Split large files into modules that are easy to
-  disable or remove from one place. Keep small configs together.
+- Organize code and config by feature. Keep each feature's settings, bindings,
+  rules, and startup together so it's easy to change or remove. Use matching
+  names across apps. Keep small features simple.
 - Default to no code comments. If a non-obvious reason is essential, use one
   short line. No timestamps, change history, or walkthroughs in code.
 - Keep replies short. Say what changed and what the user has to do, nothing more.

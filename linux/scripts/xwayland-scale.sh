@@ -16,6 +16,8 @@ cat > "$conf" <<EOF
 Xft/DPI $((dpi * 1024))
 Gdk/WindowScalingFactor $window
 Gdk/UnscaledDPI $((dpi * 1024 / window))
-Gtk/IMModule "fcitx"
 EOF
+if [[ $XMODIFIERS == @im=fcitx ]]; then
+  echo 'Gtk/IMModule "fcitx"' >> "$conf"
+fi
 exec xsettingsd -c "$conf"

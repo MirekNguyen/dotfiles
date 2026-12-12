@@ -1,5 +1,5 @@
 #!/bin/sh
-# monitors.lua reads these flags.
+# hyprland/sunshine.lua reads these flags.
 
 flag="$XDG_RUNTIME_DIR/sunshine-streaming"
 switching="$XDG_RUNTIME_DIR/sunshine-switching"

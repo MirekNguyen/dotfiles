@@ -1,0 +1,10 @@
+{
+  "custom/input": {
+    "format": "󰌌  {}",
+    "return-type": "json",
+    "exec": "~/.config/dotfiles/linux/scripts/input-source.sh status",
+    "signal": 8,
+    "interval": 5,
+    "on-click": "~/.config/dotfiles/linux/scripts/input-source.sh next"
+  }
+}

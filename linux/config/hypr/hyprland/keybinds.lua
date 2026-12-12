@@ -27,8 +27,6 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind("SUPER" .. " + SPACE", hl.dsp.exec_cmd(launcher))
 
--- Next input source, like Ctrl+Space on macOS.
-hl.bind("CTRL + SPACE", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/dotfiles/linux/scripts/input-source.sh next"))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- macOS Cmd+Q: quit the whole app. Lives here rather than in xremap because no
 -- single keystroke means "quit" across Linux apps -- see linux/scripts/quit-app.sh.
@@ -143,25 +141,3 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-
--- Multimedia keys for volume and LCD brightness. Volume goes to the Sonos Beam
--- when the UCA202 is the output, and to PipeWire otherwise (see the script).
-local volume = os.getenv("HOME") .. "/.config/dotfiles/linux/scripts/sonos-volume.py"
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(volume .. " up"),   { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(volume .. " down"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd(volume .. " mute"), { locked = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
--- The script steps while the key is held; releasing the key stops it.
--- NuPhy F1/F2 (brightness) send F14/F15, which xkb names XF86Launch5/6.
-local brightness = os.getenv("HOME") .. "/.config/dotfiles/linux/scripts/brightness.sh"
-for key, dir in pairs({ XF86MonBrightnessUp = "up", XF86Launch6 = "up",
-                        XF86MonBrightnessDown = "down", XF86Launch5 = "down" }) do
-    hl.bind(key, hl.dsp.exec_cmd(brightness .. " " .. dir), { locked = true })
-    hl.bind(key, hl.dsp.exec_cmd("pkill -f 'brightness.sh " .. dir .. "'"), { locked = true, release = true })
-end
-
--- Requires playerctl
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
