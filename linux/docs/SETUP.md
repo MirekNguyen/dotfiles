@@ -66,7 +66,8 @@ echo 'options nvidia_drm modeset=1 fbdev=1' | sudo tee /etc/modprobe.d/nvidia.co
 sudo mkinitcpio -P
 ```
 
-Monitor brightness keys (ddcutil). Also turn on DDC/CI in the monitor's menu.
+Enable DDC/CI in the monitor's menu. The brightness keys and SwayNC slider
+share `linux/features/display/brightness.sh`, which finds DP-1's bus at runtime.
 
 ```sh
 echo i2c-dev | sudo tee /etc/modules-load.d/i2c-dev.conf
@@ -234,6 +235,20 @@ and without it stow would link the whole directory instead of the file.
 fish plugins (the list is `config/fish/fish_plugins`): `fisher update`.
 
 ## 6. Services
+
+For Prague sunrise and sunset, set `~/.config/darkman/config.yaml`:
+
+```yaml
+lat: 50.08
+lng: 14.44
+usegeoclue: false
+dbusserver: true
+portal: true
+```
+
+Darkman switches Night Shift with the theme. The moon in SwayNC overrides
+the filter until the next theme change. Adjust the night temperature in
+`linux/features/display/night-shift.sh` (4500 K by default).
 
 ```sh
 systemctl --user enable pipewire pipewire-pulse wireplumber

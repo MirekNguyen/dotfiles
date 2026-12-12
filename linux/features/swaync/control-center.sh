@@ -1,9 +1,4 @@
 #!/usr/bin/env bash
-# Commands behind the swaync control-center buttons (swaync/config.json).
-#
-#   control-center.sh <wifi|bluetooth|dark|record> get    print true/false
-#   control-center.sh <wifi|bluetooth|dark|record> set    apply $SWAYNC_TOGGLE_STATE
-#   control-center.sh brightness get|set <0-100>
 set -uo pipefail
 
 on=${SWAYNC_TOGGLE_STATE:-false}
@@ -18,8 +13,6 @@ case "$1 $2" in
   "dark set")       darkman set "$([ "$on" = true ] && echo dark || echo light)" ;;
   "record get")     pgrep -f '^gpu-screen-recorder' >/dev/null && echo true || echo false ;;
   "record set")     swaync-client -cp; setsid "$s/../capture/screen-record.sh" screen >/dev/null 2>&1 & ;;
-  "brightness get") cat "$XDG_RUNTIME_DIR/brightness" 2>/dev/null ||
-                      ddcutil --bus 10 --brief getvcp 10 | awk '{print $4}' ;;
-  "brightness set") echo "$3" >"$XDG_RUNTIME_DIR/brightness"
-                    ddcutil --bus 10 --noverify --skip-ddc-checks setvcp 10 "$3" ;;
+  "night get") "$s/../display/night-shift.sh" get ;;
+  "night set") "$s/../display/night-shift.sh" "$on" ;;
 esac

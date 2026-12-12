@@ -167,7 +167,7 @@ radius). Workspaces: `fg-secondary`, empty ones `fg-dim`, current one on
 `fill-active`, urgent on `urgent` with white text. Hover is `fill-hover`.
 Window title and media are `fg-secondary`, weight normal.
 
-**Notification center.** From top to bottom: quick settings (4 capsule
+**Notification center.** From top to bottom: quick settings (5 capsule
 toggles per row; on = `accent` with white glyph), brightness, volume, now
 playing, then the "Notifications" title with Clear, Do Not Disturb, and the
 list. Each widget is a `fill` card with no border. The title, DND and the list

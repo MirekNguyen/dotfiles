@@ -30,8 +30,7 @@ hl.env("STEAM_FORCE_DESKTOPUI_SCALING", tostring(scale))
 local brightness = os.getenv("HOME") .. "/.config/dotfiles/linux/features/display/brightness.sh"
 for key, dir in pairs({ XF86MonBrightnessUp = "up", XF86Launch6 = "up",
                         XF86MonBrightnessDown = "down", XF86Launch5 = "down" }) do
-    hl.bind(key, hl.dsp.exec_cmd(brightness .. " " .. dir), { locked = true })
-    hl.bind(key, hl.dsp.exec_cmd("pkill -f 'brightness.sh " .. dir .. "'"), { locked = true, release = true })
+    hl.bind(key, hl.dsp.exec_cmd(brightness .. " " .. dir), { locked = true, repeating = true })
 end
 
 return { scale = scale }

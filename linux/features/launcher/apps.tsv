@@ -31,8 +31,7 @@ Video Player	mpv	quicktime;movies;media player
 TV	net.nullsum.JelliumDesktop	jellyfin;movies;shows;streaming
 Media Library	top.pigfun.jellypilot	jellyfin;emby;movies;tv
 Messages	org.telegram.desktop	imessage;chat;telegram
-Voice Chat	discord	voice call;gaming;chat
-Chat	cz.viceverse.serein	discord;messenger
+Voice Chat	cz.viceverse.serein	discord;messenger;voice call;gaming;chat
 Meetings	teams-for-linux	video call;conference;teams
 Remote Desktop	rustdesk	screen sharing;remote access
 Game Streaming	dev.lizardbyte.app.Sunshine	moonlight;remote play

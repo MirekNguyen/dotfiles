@@ -58,7 +58,7 @@
       "show-per-app-label": true
     },
     "buttons-grid": {
-      "buttons-per-row": 4,
+      "buttons-per-row": 5,
       "actions": [
         {
           "label": "󰖩",
@@ -79,6 +79,12 @@
           "update-command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh dark get"
         },
         {
+          "label": "󰖔",
+          "type": "toggle",
+          "command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh night set",
+          "update-command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh night get"
+        },
+        {
           "label": "󰑋",
           "type": "toggle",
           "command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh record set",
@@ -97,6 +103,10 @@
           "command": "sh -c 'swaync-client -cp; nwg-displays'"
         },
         {
+          "label": "󰃬",
+          "command": "sh -c 'swaync-client -cp; gnome-calculator'"
+        },
+        {
           "label": "󰒓",
           "command": "sh -c 'swaync-client -cp; nwg-look'"
         }
@@ -106,8 +116,8 @@
       "label": "󰃠",
       "min": 0,
       "max": 100,
-      "cmd_getter": "sh -c '$HOME/.config/dotfiles/linux/features/swaync/control-center.sh brightness get'",
-      "cmd_setter": "sh -c '$HOME/.config/dotfiles/linux/features/swaync/control-center.sh brightness set $value'",
+      "cmd_getter": "sh -c '$HOME/.config/dotfiles/linux/features/display/brightness.sh get'",
+      "cmd_setter": "sh -c '$HOME/.config/dotfiles/linux/features/display/brightness.sh set $value'",
       "min_limit": 0,
       "max_limit": 100
     }

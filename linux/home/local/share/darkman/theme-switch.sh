@@ -20,6 +20,8 @@ case "$mode" in
   *) echo "usage: ${0##*/} dark|light (normally run by darkman)" >&2; exit 2 ;;
 esac
 
+"$REPO/linux/features/display/night-shift.sh" "$mode"
+
 # 1. The portal setting. This is the one that cascades: kitty and libadwaita
 #    apps re-theme themselves off it without further prompting.
 if [ "$mode" = "dark" ]; then

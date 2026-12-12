@@ -38,6 +38,7 @@ nvidia-settings
 # --- Hyprland ----------------------------------------------------------------
 hyprland                      # compositor
 hyprpaper
+hyprsunset                    # Night Shift at sunset
 hypridle                      # screen off / lock on idle
 hyprlock                      # lock screen
 hyprpolkitagent               # password prompt for admin actions
@@ -134,7 +135,6 @@ gnome-calculator              # desktop calculator
 songrec                       # Shazam-style song recognition
 
 # --- Chat --------------------------------------------------------------------
-discord
 telegram-desktop
 
 # --- Games and streaming -----------------------------------------------------
