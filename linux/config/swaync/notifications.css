@@ -1,0 +1,149 @@
+.notification-row,
+.notification-row:focus,
+.notification-row .notification-background {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.notification-row .notification-background {
+  padding: 4px 0;
+}
+
+.floating-notifications .notification-row .notification-background {
+  padding: 8px 12px 0 12px;
+}
+
+.notification-row .notification-background .notification {
+  background: @fill;
+  border: none;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.floating-notifications .notification-row .notification-background .notification {
+  background: @glass-bg;
+  border: 1px solid @glass-edge;
+  border-radius: 17px;
+}
+
+.floating-notifications .notification-row .notification-background .notification .notification-default-action {
+  border-radius: 16px;
+}
+
+.floating-notifications .notification-row .notification-background .notification.critical {
+  border-color: @urgent;
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.notification-row .notification-background .notification .notification-default-action:hover {
+  background: @fill-hover;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  border-radius: 6px;
+  margin: 0 12px 0 0;
+}
+
+.summary {
+  color: @fg-primary;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.body {
+  color: @fg-primary;
+  font-size: 14px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: @fg-secondary;
+  font-size: 12px;
+  font-weight: normal;
+  margin: 0;
+}
+
+.notification:hover .time {
+  opacity: 0;
+}
+
+.close-button {
+  background: @fill-hover;
+  color: @fg-secondary;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 14px 16px 0 0;
+}
+
+.close-button:hover {
+  background: @fill-active;
+  color: @fg-primary;
+}
+
+.notification-row .notification-background .notification .notification-alt-actions {
+  padding: 0 8px 8px 8px;
+}
+
+.notification-row .notification-background .notification .notification-action > button {
+  background: @fill;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  color: @fg-primary;
+  font-weight: 600;
+  min-height: 32px;
+}
+
+.notification-row .notification-background .notification .notification-action > button:hover {
+  background: @fill-hover;
+}
+
+.notification-group .notification-group-headers {
+  color: @fg-secondary;
+  margin: 4px 16px;
+}
+
+.notification-group .notification-group-headers .notification-group-header {
+  color: @fg-secondary;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.notification-group .notification-group-buttons {
+  margin: 4px 16px;
+}
+
+.notification-group .notification-group-buttons button {
+  background: @fill;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  color: @fg-primary;
+}
+
+.notification-group.collapsed .notification-row .notification {
+  background: @fill;
+}
+
+.notification-group.collapsed .notification-row:not(:last-child) .notification,
+.notification-group.collapsed:hover .notification-row:not(:last-child) .notification {
+  background: linear-gradient(to top, @fill 8px, transparent 8px);
+}
+
+.notification-group.collapsed .notification-row:not(:last-child) .notification-content {
+  opacity: 0;
+}
+
+.inline-reply-entry {
+  background: @fill;
+  border: none;
+  border-radius: 6px;
+  color: @fg-primary;
+}

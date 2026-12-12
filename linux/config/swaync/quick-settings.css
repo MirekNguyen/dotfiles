@@ -1,0 +1,39 @@
+.widget-buttons-grid {
+  padding: 12px;
+}
+
+.widget-buttons-grid flowboxchild,
+.widget-buttons-grid flowboxchild:hover,
+.widget-buttons-grid flowboxchild:selected {
+  background: transparent;
+  padding: 4px;
+}
+
+.widget-buttons-grid flowboxchild > button {
+  background: @fill;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  color: @fg-primary;
+  min-height: 52px;
+  min-width: 87px;
+  padding: 0;
+  margin: 0;
+}
+
+.widget-buttons-grid flowboxchild > button label {
+  font-size: 22px;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+  background: @fill-hover;
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: @accent;
+  color: #ffffff;
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked:hover {
+  background: shade(@accent, 1.15);
+}

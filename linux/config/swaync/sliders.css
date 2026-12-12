@@ -1,0 +1,93 @@
+.widget-slider,
+.widget-volume {
+  padding: 10px 16px;
+}
+
+.widget-slider label,
+.widget-volume label {
+  color: @fg-primary;
+  font-size: 20px;
+}
+
+.widget-slider > label,
+.widget-volume > box > label {
+  min-width: 24px;
+  margin-left: 32.5px;
+  margin-right: 7px;
+}
+
+.widget-slider trough,
+.widget-volume trough {
+  background: @fill-active;
+  border: none;
+  border-radius: 999px;
+  min-height: 6px;
+}
+
+.widget-slider highlight,
+.widget-volume highlight {
+  background: @accent;
+  border-radius: 999px;
+  min-height: 6px;
+}
+
+.widget-slider slider,
+.widget-volume slider {
+  background: #ffffff;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.30);
+  min-width: 20px;
+  min-height: 20px;
+  margin: -7px;
+}
+
+.widget-slider scale:hover highlight,
+.widget-volume scale:hover highlight {
+  background: shade(@accent, 1.15);
+}
+
+.widget-slider scale:hover slider,
+.widget-volume scale:hover slider {
+  box-shadow: 0 0 0 4px @fill-hover, 0 1px 4px rgba(0, 0, 0, 0.30);
+}
+
+.widget-volume > box > button {
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  color: @fg-secondary;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  margin: 0;
+}
+
+.widget-slider scale {
+  margin-right: 32px;
+}
+
+.widget-volume > box > button:hover {
+  background: @fill-hover;
+}
+
+.per-app-volume {
+  background: @fill;
+  border-radius: 6px;
+  margin: 8px 0 0 0;
+  padding: 4px 12px;
+  color: @fg-secondary;
+}
+
+.per-app-volume > row {
+  padding: 0;
+  margin-right: 20px;
+  background: transparent;
+}
+
+.per-app-volume label {
+  color: @fg-secondary;
+  font-size: 13px;
+  min-width: 64px;
+}

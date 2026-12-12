@@ -1,0 +1,33 @@
+:root {
+  --notification-icon-size: 64px;
+  --notification-app-icon-size: 24px;
+  --notification-group-icon-size: 32px;
+  --font-size-summary: 15px;
+  --font-size-body: 14px;
+  --border: none;
+  --border-radius: 12px;
+  --notification-shadow: none;
+}
+
+* {
+  font-family: "Adwaita Sans", "Iosevka Nerd Font Propo";
+  font-size: 14px;
+  outline: none;
+}
+
+.blank-window,
+.floating-notifications {
+  background: transparent;
+}
+
+tooltip {
+  background: #2c2c2e;
+  border: 1px solid @glass-edge;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+tooltip label {
+  font-size: 13px;
+  padding: 2px 4px;
+}

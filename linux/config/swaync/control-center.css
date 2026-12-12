@@ -1,0 +1,113 @@
+.control-center {
+  background: @glass-bg;
+  border: 1px solid @glass-edge;
+  border-radius: 17px;
+  padding: 11px;
+  color: @fg-primary;
+}
+
+.control-center-list {
+  background: transparent;
+}
+
+.control-center-list > row {
+  padding: 0;
+}
+
+.control-center scrollbar {
+  background: transparent;
+  border: none;
+}
+
+.control-center scrollbar slider {
+  background: @fill-active;
+  border-radius: 999px;
+  min-width: 4px;
+}
+
+.control-center-list-placeholder {
+  color: @fg-secondary;
+  font-size: 15px;
+  opacity: 1;
+}
+
+.widget {
+  margin: 4px;
+  padding: 12px;
+  border-radius: 12px;
+  background: @fill;
+  color: @fg-primary;
+}
+
+.widget-notifications {
+  background: transparent;
+  padding: 0;
+}
+
+
+.widget-title,
+.widget-dnd {
+  background: transparent;
+  padding: 4px 16px;
+}
+
+.widget-title {
+  margin-top: 12px;
+}
+
+.widget-title > label {
+  color: @fg-primary;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.widget-title > button {
+  background: @fill;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  color: @fg-primary;
+  padding: 4px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.widget-title > button:hover {
+  background: @fill-hover;
+}
+
+.widget-dnd > label {
+  color: @fg-secondary;
+  font-size: 14px;
+  margin: 0;
+}
+
+.widget-dnd > switch {
+  background: @fill-active;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.widget-dnd > switch:hover {
+  background: @fill-hover;
+}
+
+.widget-dnd > switch:checked:hover {
+  background: shade(@accent, 1.15);
+}
+
+.widget-dnd > switch:checked {
+  background: @accent;
+}
+
+.widget-dnd > switch slider {
+  background: #ffffff;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  margin: 2px;
+  min-width: 22px;
+  min-height: 22px;
+}
