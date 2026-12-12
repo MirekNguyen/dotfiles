@@ -26,7 +26,7 @@
   // app behind it, right click is its quick action (mute, play/pause,
   // Bluetooth on/off, Do Not Disturb), scrolling adjusts it where that means
   // something. The window title is plain text, so it has no hover.
-  "modules-right": ["custom/media", "custom/volume", "bluetooth", "network", "custom/vpn", "tray", "hyprland/language", "clock", "custom/notification"],
+  "modules-right": ["custom/media", "custom/volume", "bluetooth", "network", "custom/vpn", "tray", "custom/input", "clock", "custom/notification"],
 
   "hyprland/workspaces": {
     "format": "{name}",
@@ -34,6 +34,11 @@
     // the legacy `dispatch workspace N`, which a Lua-configured Hyprland
     // rejects, and the button swallows the click before any on-click runs.
     "sort-by-number": true,
+    // Show every workspace, not only those of the bar's own monitor. At login
+    // the HDMI dummy plug (mirroring DP-1, hypr/hyprland/monitors.lua) is
+    // briefly a monitor of its own; the bar took it for its output and then
+    // showed no workspaces at all. There is only one real monitor anyway.
+    "all-outputs": true,
     // r+1/r-1 step numerically (e+1 would skip empty workspaces). Unbounded,
     // so scrolling past 6 creates workspace 7.
     "on-scroll-up": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'r+1' })\"",
@@ -128,16 +133,17 @@
     "spacing": 10
   },
 
-  "hyprland/language": {
-    // EN/CZ, like the input menu on macOS. Ctrl+Space switches (kb_options in
-    // linux/config/hypr/hyprland/input.lua); clicking does the same.
-    // Must be "{}" when format-<lang> entries exist: waybar fills those in
-    // positionally, and a named placeholder fails with "argument not found".
-    "format": "{}",
-    "format-en": "󰌌  EN",
-    "format-cs": "󰌌  CZ",
-    "keyboard-name": "xremap",
-    "on-click": "hyprctl switchxkblayout all next"
+  "custom/input": {
+    // EN/CZ/VI, like the input menu on macOS. Ctrl+Space cycles them
+    // (linux/scripts/input-source.sh, bound in hypr/hyprland/keybinds.lua);
+    // clicking does the same. Not hyprland/language: VI is Fcitx5, which
+    // Hyprland's layout list doesn't know about.
+    "format": "󰌌  {}",
+    "return-type": "json",
+    "exec": "~/.config/dotfiles/linux/scripts/input-source.sh status",
+    "signal": 8,
+    "interval": 5,
+    "on-click": "~/.config/dotfiles/linux/scripts/input-source.sh next"
   },
 
   "clock": {
