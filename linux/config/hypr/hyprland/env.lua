@@ -15,17 +15,25 @@ hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 
 -- What is left runs on XWayland, which misc.lua gives full-resolution surfaces
 -- (force_zero_scaling) so nothing is upscaled and soft. Such apps have to scale
--- themselves. Measured on XWayland at scale 2 with no hints: GTK4 and Chromium
--- already detect 2, GTK3 stays at 1. GDK_SCALE fixes GTK3 (and Java) and
--- leaves the others at 2. It takes integers only, so it is skipped at
--- fractional scales rather than rounded to a wrong size.
---
--- Not Xft.dpi: Chromium multiplies it with the scale it already found and
--- drew at 4x, and GTK3 doubled its text on top of GDK_SCALE.
+-- themselves; many AppImages force X11 on purpose. They are told the scale
+-- through X11's own settings (Xft.dpi and XSETTINGS), which every toolkit
+-- reads, rather than one variable per toolkit. See linux/scripts/xwayland-scale.sh.
+-- Not GDK_SCALE: on top of XSETTINGS it doubled GTK's text on X11.
 local scale = require("hyprland.monitors").scale
-if scale == math.floor(scale) then
-    hl.env("GDK_SCALE", tostring(math.floor(scale)))
-end
+hl.on("hyprland.start", function()
+    hl.exec_cmd("pkill -x xsettingsd; " .. os.getenv("HOME") ..
+        "/.config/dotfiles/linux/scripts/xwayland-scale.sh " .. tostring(scale))
+end)
+
+-- Vietnamese input (Fcitx5, see linux/scripts/input-source.sh), set up as the
+-- Fcitx guide says for wlroots compositors. GTK3/4 and most native Wayland
+-- apps use the text-input protocol and need nothing; GTK on X11 gets the
+-- module through XSETTINGS (linux/scripts/xwayland-scale.sh), not
+-- GTK_IM_MODULE, which would also apply on Wayland.
+hl.env("XMODIFIERS", "@im=fcitx")
+hl.env("QT_IM_MODULE", "fcitx")
+hl.env("QT_IM_MODULES", "wayland;fcitx;ibus")
+hl.env("SDL_IM_MODULE", "fcitx")
 
 -- Steam's UI is an embedded Chromium that reads none of the above, only its
 -- own variable. Set here rather than in a launcher so it applies however Steam

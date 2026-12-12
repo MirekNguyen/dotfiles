@@ -27,14 +27,7 @@ hl.on("hyprland.start", function()
         os.getenv("HOME") .. "/.config/dotfiles/linux/xremap/config.yml")
     -- start-waybar.sh restarts waybar when it loses its workspace buttons.
     hl.exec_cmd("pkill -f '^bash .*start-waybar.sh'; pkill -x waybar; bash ~/.config/dotfiles/linux/scripts/start-waybar.sh")
-    -- swaync and swayosd are GTK4, which registers every surface with the
-    -- ext-background-effect protocol. Hyprland then ignores the blur layer
-    -- rules for them, so the glass was plain see-through. Hiding the protocol
-    -- from GTK lets the rules in rules.lua apply, as for waybar and the dock.
-    -- swaync runs as its systemd unit, which is where its copy of the variable
-    -- lives (linux/config/systemd/user/swaync.service.d/blur.conf).
     local noGtkBlur = "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 "
-    hl.exec_cmd("systemctl --user restart swaync")
     -- Window corner buttons and the dock's bottom-edge trigger (linux/quickshell).
     hl.exec_cmd("pkill -f '^qs -p .*/linux/quickshell'; qs -p " .. os.getenv("HOME") ..
         "/.config/dotfiles/linux/quickshell")

@@ -43,7 +43,7 @@ window#waybar > box {
 #network,
 #custom-vpn,
 #tray,
-#language,
+#custom-input,
 #custom-notification,
 #clock {
   padding: 0 10px;
@@ -110,7 +110,7 @@ window#waybar.empty #window {
 #custom-vpn:hover,
 #custom-media:hover,
 #custom-notification:hover,
-#language:hover,
+#custom-input:hover,
 #clock:hover {
   background: @fill-hover;
 }

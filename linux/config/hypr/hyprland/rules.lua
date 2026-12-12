@@ -73,24 +73,6 @@ hl.layer_rule({
     ignore_alpha = 0.2,
 })
 
--- Liquid glass for swaync. Two namespaces: the control center panel, and the
--- floating toasts, which are a separate surface and would otherwise sit
--- unblurred over the desktop. swaync and swayosd are GTK4 and only honour
--- these rules because autostart.lua starts them with GDK_WAYLAND_DISABLE.
-hl.layer_rule({
-    name         = "swaync-cc-glass",
-    match        = { namespace = "^swaync-control-center$" },
-    blur         = true,
-    ignore_alpha = 0.2,
-})
-
-hl.layer_rule({
-    name         = "swaync-notifications-glass",
-    match        = { namespace = "^swaync-notification-window$" },
-    blur         = true,
-    ignore_alpha = 0.2,
-})
-
 hl.layer_rule({
     name         = "nwg-dock-glass",
     match        = { namespace = "^nwg-dock$" },
