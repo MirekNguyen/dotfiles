@@ -130,6 +130,7 @@ loupe                         # image viewer, Quick Look in clipboard history
 nwg-look                      # GTK theme, icons, cursor settings
 nwg-displays                  # monitor settings
 gnome-calendar                # click on the waybar clock
+gnome-calculator              # desktop calculator
 songrec                       # Shazam-style song recognition
 
 # --- Chat --------------------------------------------------------------------

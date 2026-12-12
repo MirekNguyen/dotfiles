@@ -15,6 +15,9 @@ if pkill -x rofi 2>/dev/null; then
 fi
 
 s="$HOME/.config/dotfiles/linux/features/launcher"
+apps="$XDG_RUNTIME_DIR/rofi-apps"
+python3 "$s/app-names.py" "$apps/applications"
+export XDG_DATA_DIRS="$apps:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 
 # Per-tab layout. The Apps tab opens as a bare search bar (require-input in
 # config.rasi); the others list their entries straight away. Script modes can't
@@ -34,6 +37,7 @@ exec rofi \
   -show "$tab" \
   -modi "combi,calc,Clipboard:$s/rofi-clipboard.sh,Wallpaper:$s/../wallpaper/wallpaper.sh" \
   -combi-modi "drun,web:$s/rofi-web.sh" \
+  -drun-match-fields name,generic,exec,categories,keywords,comment \
   -combi-hide-mode-prefix \
   -display-combi "Apps" -display-calc "Calc" \
   -kb-accept-alt "" -kb-custom-1 "Shift+Return" \

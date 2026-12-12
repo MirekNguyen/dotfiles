@@ -1,0 +1,41 @@
+# Display name	Desktop ID	Search terms
+Bluetooth	io.github.kaii_lb.Overskride	headphones;earbuds;airpods;pair;wireless;devices
+Wi-Fi	com.github.adw-network	wifi;wi fi;internet;ethernet;wireless;network settings
+Weather	io.github.amit9838.mousam	climate;forecast;temperature;rain
+Calculator	org.gnome.Calculator	calc;math;maths;convert;currency
+Sound	com.saivert.pwvucontrol	volume;audio;microphone;mic;speakers;headphones;sound settings
+Audio Devices	io.github.dyegoaurelio.simple-wireplumber-gui	audio midi setup;outputs;inputs
+Displays	nwg-displays	monitors;screen;resolution;scaling;display settings
+Appearance	nwg-look	theme;icons;fonts;cursor;personalization
+Keyboard	fcitx5-configtool	input sources;language;vietnamese;unikey
+Graphics	nvidia-settings	gpu;graphics card;nvidia
+Files	org.gnome.Nautilus	finder;file explorer;downloads;folders;nas
+Image Viewer	org.gnome.Loupe	preview;quick look;pictures;images
+PDF Viewer	org.gnome.Papers	preview;reader;documents;papers
+Photos	dev.nicx.mimick	immich;gallery;photo library;camera roll
+File Sharing	localsend	airdrop;file transfer;send files;share;nearby
+Screenshots	dev.faetalize.waytator	markup;annotate;annotation;crop;snipping tool;screen capture
+Calendar	org.gnome.Calendar	ical;agenda;schedule;events
+Notes	affine	notebook;whiteboard;notion;memo
+Workspace	AppFlowy	notes;notion;tasks;projects
+Documents	ai.storyteller.wordcraft	pages;word;textedit;writing
+Spreadsheets	ai.storyteller.gridcraft	numbers;excel;sheets
+Presentations	ai.storyteller.deckcraft	keynote;powerpoint;slides
+PDF Editor	ai.storyteller.pdfcraft	preview;sign;markup;acrobat
+Terminal	kitty	console;shell;iterm;command line
+Text Editor	nvim	textedit;vim;code
+Web Browser	helium	safari;internet;chrome;web
+Music Recognition	re.fossplant.songrec	shazam;identify song;what song
+Music	sonora	apple music;listen
+Video Player	mpv	quicktime;movies;media player
+TV	net.nullsum.JelliumDesktop	jellyfin;movies;shows;streaming
+Media Library	top.pigfun.jellypilot	jellyfin;emby;movies;tv
+Messages	org.telegram.desktop	imessage;chat;telegram
+Voice Chat	discord	voice call;gaming;chat
+Chat	cz.viceverse.serein	discord;messenger
+Meetings	teams-for-linux	video call;conference;teams
+Remote Desktop	rustdesk	screen sharing;remote access
+Game Streaming	dev.lizardbyte.app.Sunshine	moonlight;remote play
+Games	steam	game library;store
+Game Launcher	net.lutris.Lutris	wine;games;emulator
+Torrents	org.qbittorrent	downloads;magnet;p2p
