@@ -1,0 +1,116 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "//": "Tracked in the repo, symlinked to ~/.config/swaync. NOTE: swaync parses this with json-glib, which is strict JSON - no // comments, unlike waybar's jsonc. Styling is in style.css; the palette comes from colors.css, whose symlink theme-switch.sh swaps for light/dark.",
+  "//positioning": "Hyprland already places the panel below the bar's reserved space (12px margin + 34px bar), so control-center-margin-top is only the gap under the bar: 12px, the same as the bar's gap above it and the window gaps. The 12px right margin matches the bar's side inset, so the panel lines up with its right edge. fit-to-screen runs it down to the bottom margin: at a fixed height the expanded per-app volume list made the panel scroll and clip the top row, and control-center-height -1 (fit to content) clips the notification list.",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "control-center-margin-top": 12,
+  "control-center-margin-bottom": 12,
+  "control-center-margin-right": 12,
+  "control-center-margin-left": 0,
+  "control-center-width": 412,
+    "notification-window-width": 420,
+  "//cover-screen": "Default true puts a click-catcher over the whole screen, making everything behind it unreachable until dismissed. Off keeps the desktop live, as on macOS.",
+  "layer-shell-cover-screen": false,
+  "//theme": "ignore-gtk-theme keeps swaync on its own stylesheet instead of inheriting Adwaita, which is what lets the glass palette apply cleanly in both modes.",
+  "ignore-gtk-theme": true,
+  "cssPriority": "user",
+  "timeout": 8,
+  "timeout-low": 4,
+  "timeout-critical": 0,
+  "fit-to-screen": true,
+  "relative-timestamps": true,
+  "notification-grouping": true,
+  "image-visibility": "when-available",
+  "transition-time": 200,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "text-empty": "No Notifications",
+  "widgets": [
+    "buttons-grid",
+    "slider#brightness",
+    "volume",
+    "mpris",
+    "title",
+    "dnd",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "mpris": {
+      "image-size": 84,
+      "image-radius": 12
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true,
+      "show-per-app-icon": false,
+      "show-per-app-label": true
+    },
+    "buttons-grid": {
+      "buttons-per-row": 4,
+      "actions": [
+        {
+          "label": "󰖩",
+          "type": "toggle",
+          "command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh wifi set",
+          "update-command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh wifi get"
+        },
+        {
+          "label": "󰂯",
+          "type": "toggle",
+          "command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh bluetooth set",
+          "update-command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh bluetooth get"
+        },
+        {
+          "label": "󰔎",
+          "type": "toggle",
+          "command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh dark set",
+          "update-command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh dark get"
+        },
+        {
+          "label": "󰑋",
+          "type": "toggle",
+          "command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh record set",
+          "update-command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh record get"
+        },
+        {
+          "label": "󰌾",
+          "command": "sh -c 'swaync-client -cp; loginctl lock-session'"
+        },
+        {
+          "label": "󰸉",
+          "command": "sh -c 'swaync-client -cp; $HOME/.config/dotfiles/linux/features/launcher/rofi-toggle.sh wallpaper'"
+        },
+        {
+          "label": "󰍹",
+          "command": "sh -c 'swaync-client -cp; nwg-displays'"
+        },
+        {
+          "label": "󰒓",
+          "command": "sh -c 'swaync-client -cp; nwg-look'"
+        }
+      ]
+    },
+    "slider#brightness": {
+      "label": "󰃠",
+      "min": 0,
+      "max": 100,
+      "cmd_getter": "sh -c '$HOME/.config/dotfiles/linux/features/swaync/control-center.sh brightness get'",
+      "cmd_setter": "sh -c '$HOME/.config/dotfiles/linux/features/swaync/control-center.sh brightness set $value'",
+      "min_limit": 0,
+      "max_limit": 100
+    }
+  },
+  "//widgets": "Quick settings like the macOS Control Center: toggles and buttons from features/swaync/control-center.sh, then brightness (DDC/CI), volume and now playing; the notification list sits below them."
+}

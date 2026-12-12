@@ -1,0 +1,11 @@
+{
+  "custom/volume": {
+    "exec": "~/.config/dotfiles/linux/features/audio/sonos-volume.py watch",
+    "return-type": "json",
+    "restart-interval": 2,
+    "on-click": "pwvucontrol",
+    "on-click-right": "~/.config/dotfiles/linux/features/audio/sonos-volume.py mute",
+    "on-scroll-up": "~/.config/dotfiles/linux/features/audio/sonos-volume.py up",
+    "on-scroll-down": "~/.config/dotfiles/linux/features/audio/sonos-volume.py down"
+  }
+}

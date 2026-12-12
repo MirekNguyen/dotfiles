@@ -1,0 +1,20 @@
+[Hotkey]
+# Ctrl+Space is Hyprland's, which cycles EN/CZ/VI (features/input-source/input-source.sh).
+# Fcitx's own switching keys are all off; its defaults clashed: Ctrl+Space,
+# a tap on Left Shift and Super+Space (the launcher).
+TriggerKeys=
+AltTriggerKeys=
+EnumerateForwardKeys=
+EnumerateBackwardKeys=
+EnumerateGroupForwardKeys=
+EnumerateGroupBackwardKeys=
+ActivateKeys=
+DeactivateKeys=
+
+[Behavior]
+# One state for all windows, like the input menu on macOS.
+ShareInputState=All
+# The bar shows the current input source; no popup on switching.
+ShowInputMethodInformation=False
+showInputMethodInformationWhenFocusIn=False
+
