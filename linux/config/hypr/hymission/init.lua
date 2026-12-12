@@ -1,7 +1,3 @@
--- hymission: Mission Control-style
---
--- The plugin source is cloned into build/ next to this file (gitignored) and
--- built there. After a Hyprland update, rebuild it with rebuild.sh here,
 local so = os.getenv("HOME") .. "/.config/hypr/hymission/build/build-cmake/libhymission.so"
 
 hl.on("hyprland.start", function()
