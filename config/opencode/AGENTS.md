@@ -40,5 +40,8 @@ If unsure whether something persists, ask.
 
 - Prefer a small, plain function over configurable or clever code. Don't add
   guards, fallbacks or abstractions for cases that don't happen.
-- Few code comments: only where the code can't explain itself.
+- Group config by feature. Split large files into modules that are easy to
+  disable or remove from one place. Keep small configs together.
+- Default to no code comments. If a non-obvious reason is essential, use one
+  short line. No timestamps, change history, or walkthroughs in code.
 - Keep replies short. Say what changed and what the user has to do, nothing more.
