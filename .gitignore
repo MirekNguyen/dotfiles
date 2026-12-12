@@ -5,11 +5,11 @@ examples
 Alfred.alfredpreferences
 
 # Active theme palettes - target is swapped at runtime by theme-switch.sh
-linux/config/waybar/colors.css
-linux/config/swaync/colors.css
+linux/home/config/waybar/colors.css
+linux/home/config/swaync/colors.css
 
 # Active hyprlock palette - swapped by theme-switch.sh
-linux/config/hypr/hyprlock/colors.conf
+linux/home/config/hypr/hyprlock/colors.conf
 
 # hymission plugin source + build - cloned and compiled by rebuild.sh
-linux/config/hypr/hymission/build/
+linux/home/config/hypr/hymission/build/

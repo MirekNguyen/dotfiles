@@ -35,14 +35,16 @@ If unsure whether something persists, ask.
 ## Keep it simple
 
 - After installing an Arch package with pacman or yay, add it to the matching
-  official repo or AUR section of `linux/packages.txt` if it isn't listed.
-  Skip automatically installed dependencies. Verify with `linux/packages.sh diff`.
+  official repo or AUR section of `linux/system/packages.txt` if it isn't listed.
+  Skip automatically installed dependencies. Verify with `linux/system/packages.sh diff`.
 
 - Prefer a small, plain function over configurable or clever code. Don't add
   guards, fallbacks or abstractions for cases that don't happen.
-- Organize code and config by feature. Keep each feature's settings, bindings,
-  rules, and startup together so it's easy to change or remove. Use matching
-  names across apps. Keep small features simple.
+- Organize folders by feature. Keep related scripts, assets, settings, bindings,
+  rules, and startup together. Where apps require separate paths, use matching
+  feature names. Keep single-file features flat.
+- Keep `linux/` free of loose files: `features/` for desktop behavior, `home/`
+  for user config, `system/` for packages and `/etc`, `docs/` for guides.
 - Default to no code comments. If a non-obvious reason is essential, use one
   short line. No timestamps, change history, or walkthroughs in code.
 - Keep replies short. Say what changed and what the user has to do, nothing more.

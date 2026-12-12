@@ -1,5 +1,9 @@
 # Dotfiles
 
+**Linux:** [Where to find things](linux/docs/SETUP.md#where-to-find-things) · [Arch setup](linux/docs/SETUP.md) · [Desktop styling](linux/docs/UI.md)
+
+## macOS
+
 macOS configuration managed with [nix-darwin](https://github.com/LnL7/nix-darwin),
 [Homebrew](https://brew.sh) and [GNU Stow](https://www.gnu.org/software/stow/).
 
