@@ -159,6 +159,7 @@ vpn-slice                     # split tunnel for the work VPN
 
 # --- Apps --------------------------------------------------------------------
 helium-browser-bin            # browser
+waytator                      # annotate screenshots from the Edit notification
 mimick                        # back up and browse photos on Immich
 mousam                        # current weather and forecast
 affine-bin
