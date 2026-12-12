@@ -26,6 +26,9 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind("SUPER" .. " + SPACE", hl.dsp.exec_cmd(launcher))
+
+-- Next input source, like Ctrl+Space on macOS.
+hl.bind("CTRL + SPACE", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/dotfiles/linux/scripts/input-source.sh next"))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- macOS Cmd+Q: quit the whole app. Lives here rather than in xremap because no
 -- single keystroke means "quit" across Linux apps -- see linux/scripts/quit-app.sh.

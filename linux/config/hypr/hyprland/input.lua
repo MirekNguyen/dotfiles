@@ -4,13 +4,14 @@
 
 hl.config({
     input = {
-        -- English first, Czech QWERTY second; Ctrl+Space cycles between them
-        -- (the macOS "next input source" shortcut). Binds resolve against the
-        -- first layout, so ALT+1..6 etc. keep working while Czech is active.
+        -- English first, Czech QWERTY second. Binds resolve against the first
+        -- layout, so ALT+1..6 etc. keep working while Czech is active.
+        -- Ctrl+Space cycles EN -> CZ -> VI (keybinds.lua); Vietnamese is
+        -- Fcitx5 on top of the English layout, not a layout here.
         kb_layout  = "us,cz",
         kb_variant = ",qwerty",
         kb_model   = "",
-        kb_options = "grp:ctrl_space_toggle",
+        kb_options = "",
         kb_rules   = "",
 
         follow_mouse = 1,

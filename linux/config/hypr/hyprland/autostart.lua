@@ -56,13 +56,21 @@ hl.on("hyprland.start", function()
     -- The scaling variables from env.lua go along, so apps started through
     -- D-Bus or systemd (links, portals, notifications) scale like the rest.
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP " ..
-        "GDK_SCALE QT_QPA_PLATFORM ELECTRON_OZONE_PLATFORM_HINT STEAM_FORCE_DESKTOPUI_SCALING && systemctl --user restart darkman")
+        "QT_QPA_PLATFORM ELECTRON_OZONE_PLATFORM_HINT STEAM_FORCE_DESKTOPUI_SCALING " ..
+        "XMODIFIERS QT_IM_MODULE QT_IM_MODULES SDL_IM_MODULE && systemctl --user restart darkman")
     -- Clipboard history. Nothing is recorded unless this watcher is running, so
     -- the SUPER+ALT+C menu would simply come up empty without it.
     -- The pkill pattern is anchored with ^ on purpose: this line runs via
     -- `sh -c`, whose own command line contains the text too, and an unanchored
     -- `pkill -f` killed that shell before the watcher ever started.
     hl.exec_cmd("pkill -f '^wl-paste --watch cliphist'; wl-paste --watch cliphist store")
+    -- Controller buttons for the desktop (Share = screenshot). Hyprland can't
+    -- bind them itself. See linux/scripts/controller-buttons.py.
+    hl.exec_cmd("pkill -f '^python3 .*controller-buttons.py'; python3 " .. os.getenv("HOME") ..
+        "/.config/dotfiles/linux/scripts/controller-buttons.py")
+    -- Vietnamese input method; Ctrl+Space switches to it (scripts/input-source.sh).
+    -- No tray icon: the bar item already shows it.
+    hl.exec_cmd("fcitx5 -d --replace --disable notificationitem")
     -- Idle: display off at 20 min, lock at 30, never suspend. See hypridle/hypridle.conf.
     hl.exec_cmd("pkill -x hypridle; hypridle -c ~/.config/hypr/hypridle/hypridle.conf")
     -- Polkit agent: the password prompt for apps asking for admin rights.
@@ -76,6 +84,10 @@ hl.on("hyprland.start", function()
     -- systemd unit so it inherits the Wayland session for screen capture.
     -- See linux/sunshine/sunshine.conf.
     local sunshine = os.getenv("HOME") .. "/.config/dotfiles/linux/sunshine"
-    hl.exec_cmd("command -v sunshine >/dev/null && { pkill -x sunshine; sunshine " ..
-        sunshine .. "/sunshine.conf file_apps=" .. sunshine .. "/apps.json; }")
+    -- run.sh restarts it if it dies and puts the desktop back on DP-1.
+    hl.exec_cmd("command -v sunshine >/dev/null && { pkill -f '^bash .*sunshine/run.sh'; pkill -x sunshine; " ..
+        sunshine .. "/run.sh; }")
+    -- Brings the monitor back when a client disconnects without quitting.
+    hl.exec_cmd("command -v sunshine >/dev/null && { pkill -f '^bash .*sunshine/watch.sh'; " ..
+        sunshine .. "/watch.sh; }")
 end)
