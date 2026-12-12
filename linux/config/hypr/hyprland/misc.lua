@@ -16,4 +16,13 @@ hl.config({
     xwayland = {
         force_zero_scaling = true,
     },
+    -- Fullscreen YouTube in Helium went black: Hyprland switched the monitor
+    -- into HDR for the fullscreen video (kernel log: "Infoframe changed ...
+    -- hdr=1"), and the Philips blanks while it changes mode. Same for the
+    -- content type it reports, which makes the monitor swap picture profiles.
+    -- The desktop stays SDR, so fullscreen does too.
+    render = {
+        cm_auto_hdr       = 0,
+        send_content_type = false,
+    },
 })
