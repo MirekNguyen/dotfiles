@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-# controller-buttons.py - desktop actions for gamepad buttons. Started from
-# hypr/hyprland/autostart.lua.
-#
-# Hyprland can't bind gamepad buttons: libinput ignores gamepads. So this reads
-# them directly, without grabbing, so games still get every button.
-#   Share (Xbox Series controllers): screenshot, the same as SUPER+SHIFT+3.
-#
-# Controllers come and go over Bluetooth, so devices are rescanned every 2 s.
+# Don't grab the controller; games need the same events.
 
 import asyncio
 import subprocess

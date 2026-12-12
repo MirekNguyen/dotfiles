@@ -1,11 +1,5 @@
 #!/usr/bin/env bash
-# input-source.sh [next|status] - the EN -> CZ -> VI input sources.
-#
-# EN and CZ are Hyprland keyboard layouts (hypr/hyprland/input.lua). VI is
-# Fcitx5's Unikey engine on top of the EN layout (config/fcitx5): Fcitx can't
-# switch layouts on Hyprland, so it only handles Vietnamese.
-#   next    Ctrl+Space (keybinds.lua) and a click on the bar item
-#   status  JSON for the bar item (waybar custom/input, refreshed by signal 8)
+# Vietnamese uses Unikey over the US layout.
 
 layout() {
   hyprctl devices -j | jq -r '.keyboards[] | select(.main) | .active_layout_index'

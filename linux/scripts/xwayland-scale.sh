@@ -1,15 +1,5 @@
 #!/usr/bin/env bash
-# xwayland-scale.sh SCALE - tell X11 apps the monitor scale, the way GNOME and
-# KDE do. Started from hypr/hyprland/env.lua with the scale from monitors.lua.
-#
-# xwayland.force_zero_scaling (misc.lua) gives X11 apps full-resolution
-# surfaces, so each must scale itself. X11 has two standard places for that:
-#   Xft.dpi    X resource: Qt, Tk, SDL, GLFW, winit, Xft fonts
-#   XSETTINGS  xsettingsd: GTK window scale, plus the unscaled DPI so GTK text
-#              isn't scaled twice; Chromium/Electron on X11 read it via GTK
-#              (also the Fcitx input module for GTK on X11, input-source.sh)
-# Checked on XWayland at scale 2: GTK3, GTK4, Qt 6 (xcb), Chromium, winit and
-# Tk all matched their Wayland size.
+# GTK needs unscaled DPI to avoid scaling text twice.
 
 scale=${1:-1}
 dpi=$(awk -v s="$scale" 'BEGIN { printf "%d", 96 * s + 0.5 }')
