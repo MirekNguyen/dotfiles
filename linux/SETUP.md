@@ -93,6 +93,17 @@ In the BIOS: enable "Power On By PCI-E" and disable ErP. Check with
 from another machine on the LAN with
 `wakeonlan -i 192.168.1.255 bc:fc:e7:53:ba:b6`, or `wake-pc` from fish.
 
+SSH from the home network, for emergencies (black screen, Sunshine down):
+`ssh binh@192.168.1.99`, then `sudo reboot`. Port 22 is not forwarded on the
+router, so password logins only reach it from the LAN.
+
+```sh
+printf 'PasswordAuthentication yes\nKbdInteractiveAuthentication no\nPermitRootLogin no\nAllowUsers binh\n' |
+  sudo tee /etc/ssh/sshd_config.d/10-lan.conf
+sudo ssh-keygen -A   # host keys, missing on a fresh install
+sudo systemctl enable --now sshd
+```
+
 ## 3. Login straight into Hyprland
 
 Keep tty1 autologin so Hyprland and Sunshine start unattended after a reboot.
@@ -191,9 +202,14 @@ git clone git@github.com:MirekNguyen/wallpapers.git ~/Pictures/wallpapers
 The Linux-only configs are two more stow packages, laid out like their targets:
 
 ```sh
+mkdir -p ~/.config/systemd/user/swaync.service.d
 stow --restow --dir ~/.config/dotfiles/linux --target ~/.config config
 stow --restow --dir ~/.config/dotfiles/linux --target ~/.local  local
+systemctl --user daemon-reload
 ```
+
+The `mkdir` matters: systemd ignores a drop-in directory that is a symlink,
+and without it stow would link the whole directory instead of the file.
 
 fish plugins (the list is `config/fish/fish_plugins`): `fisher update`.
 
