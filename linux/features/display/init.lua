@@ -25,8 +25,6 @@ hl.on("hyprland.start", function()
         "/.config/dotfiles/linux/features/display/xwayland-scale.sh " .. tostring(scale))
 end)
 
-hl.env("STEAM_FORCE_DESKTOPUI_SCALING", tostring(scale))
-
 local brightness = os.getenv("HOME") .. "/.config/dotfiles/linux/features/display/brightness.sh"
 for key, dir in pairs({ XF86MonBrightnessUp = "up", XF86Launch6 = "up",
                         XF86MonBrightnessDown = "down", XF86Launch5 = "down" }) do

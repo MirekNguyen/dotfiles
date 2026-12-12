@@ -59,6 +59,17 @@ git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si
 
 Then `linux/system/packages.sh install`. When Steam asks, pick `lib32-nvidia-utils`.
 
+For 4K at 2×, turn off **Steam → Settings → Interface → Scale text and
+icons to match monitor settings**. Restart Steam, then set **Accessibility
+→ UI Scale** fully right. This scales the client and Shift+Tab overlay
+together. A desktop-only scale override would enlarge the client twice.
+
+For Windows dialogs, close all Wine and Proton apps and run
+`python3 linux/features/display/proton-dpi.py` after the first launch of
+new games. It backs up Steam's default-library registries and sets 192 DPI
+only where no desktop DPI is set. Use Wine's Graphics tab to adjust an
+individual launcher if its controls are clipped.
+
 ## 2. System
 
 ```sh

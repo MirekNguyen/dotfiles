@@ -136,6 +136,7 @@ gnome-calendar                # click on the waybar clock
 gnome-calculator              # desktop calculator
 gnome-clocks                  # alarms, timers, stopwatch and world clocks
 gnome-text-editor             # plain text and Markdown
+thunderbird                   # email client
 baobab                        # disk usage analyzer
 tesseract                     # screenshot text recognition
 tesseract-data-eng
