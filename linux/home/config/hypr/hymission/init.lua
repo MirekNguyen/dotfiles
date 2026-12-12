@@ -1,7 +1,5 @@
-local so = os.getenv("HOME") .. "/.config/hypr/hymission/build/build-cmake/libhymission.so"
-
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprctl plugin load " .. so)
+    hl.exec_cmd("bash ~/.config/hypr/hymission/rebuild.sh --startup")
 end)
 
 if hl.plugin and hl.plugin.hymission then

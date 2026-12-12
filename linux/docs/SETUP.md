@@ -18,6 +18,18 @@ To disable a feature, remove its `require` in `hyprland.lua`. For features with
 `waybar.jsonc`, also remove the include and button from [Waybar](../home/config/waybar/config.jsonc).
 Sunshine uses `display` for the monitor scale. Startup changes take effect at next login.
 
+| Action | Shortcut |
+| --- | --- |
+| Power menu | Super + Esc or the power button in SwayNC |
+| Open Clocks | Right-click the Waybar clock |
+| Copy text from a region (English, Czech, Vietnamese) | Super + Shift + 6 |
+| Copy a screen color | Super + Shift + 7 |
+| Snap to nearby edges | Drag a floating window; Alt + V toggles floating |
+
+Idle turns off DP-1 and locks the session without suspending the PC. The
+power menu blocks sleep, restart and shutdown during a Sunshine stream.
+Sleep is manual; test remote wake locally before relying on it away from home.
+
 ## Installation
 
 One-time steps after archinstall, in the order they were done on this machine.
@@ -103,10 +115,14 @@ MACAddressPolicy=persistent
 WakeOnLan=magic
 ```
 
-NetworkManager also manages `eno1`, so set it there too. Then reboot.
+Use NetworkManager alone. With both managers enabled, networkd waits for
+unused Wi-Fi and delays the first Beelink mount by two minutes. Keep
+systemd-resolved for DNS. Apply the handover at the next boot.
 
 ```sh
+sudo systemctl enable NetworkManager
 nmcli c modify "Wired connection 1" 802-3-ethernet.wake-on-lan magic
+sudo systemctl disable systemd-networkd.service systemd-networkd-wait-online.service
 ```
 
 In the BIOS: enable "Power On By PCI-E" and disable ErP. Check with
@@ -223,7 +239,7 @@ git clone git@github.com:MirekNguyen/wallpapers.git ~/Pictures/wallpapers
 The Linux-only configs are two more stow packages, laid out like their targets:
 
 ```sh
-mkdir -p ~/.config/systemd/user/swaync.service.d
+mkdir -p ~/.config/systemd/user/swaync.service.d ~/.config/rofi
 stow --restow --dir ~/.config/dotfiles/linux/home --target ~/.config config
 stow --restow --dir ~/.config/dotfiles/linux/home --target ~/.local  local
 systemctl --user daemon-reload
@@ -234,17 +250,25 @@ and without it stow would link the whole directory instead of the file.
 
 fish plugins (the list is `config/fish/fish_plugins`): `fisher update`.
 
+### Mission Control (F3)
+
+From the repo root, build Hymission once before login. It needs CMake,
+base-devel, Hyprland, GTK4, gtk4-layer-shell and libadwaita.
+
+```sh
+bash linux/home/config/hypr/hymission/rebuild.sh --pull
+```
+
+Login uses the existing plugin first. If it fails to load, the same script
+rebuilds from the local checkout. If a Hyprland update needs newer source,
+check `$XDG_RUNTIME_DIR/hymission.log`, rerun the command and log in again.
+
 ## 6. Services
 
-For Prague sunrise and sunset, set `~/.config/darkman/config.yaml`:
-
-```yaml
-lat: 50.08
-lng: 14.44
-usegeoclue: false
-dbusserver: true
-portal: true
-```
+The Prague schedule lives in `linux/home/config/darkman/config.yaml`.
+Darkman selects GTK 3 and 4 settings from `linux/features/display/gtk/`.
+Move any existing regular `~/.config/gtk-{3,4}.0/settings.ini` files aside
+before enabling the hook so it can link the theme variants.
 
 Darkman switches Night Shift with the theme. The moon in SwayNC overrides
 the filter until the next theme change. Adjust the night temperature in

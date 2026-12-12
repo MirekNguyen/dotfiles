@@ -9,6 +9,12 @@ hl.config({
         -- between windows (6 + 6). Matches the bar's and panel's insets.
         gaps_in  = 6,
         gaps_out = 12,
+        snap = {
+            enabled = true,
+            monitor_gap = 20,
+            window_gap = 12,
+            respect_gaps = true,
+        },
 
         -- A hairline edge like the glass panels, not a coloured frame.
         border_size = 1,

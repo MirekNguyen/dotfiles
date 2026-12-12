@@ -11,7 +11,7 @@ existing one, so the pieces keep looking like one system.
 | Dock (nwg-dock-hyprland) | `home/config/nwg-dock-hyprland/style.css`, `features/dock/DockEdge.qml` (shows it from the bottom edge) |
 | Volume/brightness popup (swayosd) | `features/swayosd/style.css` |
 | Window corner buttons (quickshell) | `features/dock/WindowActions.qml` |
-| Launcher (rofi) | `features/launcher/colors-{dark,light}.rasi`, `features/launcher/rofi-toggle.sh`, `~/.config/rofi/config.rasi` (not in the repo) |
+| Launcher (rofi) | `features/launcher/colors-{dark,light}.rasi`, `features/launcher/rofi-toggle.sh`, `home/config/rofi/config.rasi` |
 | Lock screen (hyprlock) | `home/config/hypr/hyprlock/hyprlock.conf` |
 | Windows, blur, shadows (Hyprland) | `home/config/hypr/hyprland/appearance.lua`, `home/config/hypr/hyprland/rules.lua` |
 

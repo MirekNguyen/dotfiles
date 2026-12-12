@@ -5,7 +5,6 @@
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "nautilus"
-local menu        = "hyprlauncher"
 local browser     = "helium-browser"
 
 ---------------------
@@ -20,7 +19,6 @@ local monMod  = "CTRL + SHIFT" -- AeroSpace's `ctrl-shift-` (monitor commands)
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- Lock screen on Cmd+Ctrl+Q, as on macOS. Goes through loginctl so hypridle's

@@ -35,6 +35,7 @@
         "today": "<b>{}</b>"
       }
     },
-    "on-click": "gnome-calendar"
+    "on-click": "gnome-calendar",
+    "on-click-right": "gnome-clocks"
   }
 }

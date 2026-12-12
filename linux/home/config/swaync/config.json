@@ -91,8 +91,8 @@
           "update-command": "$HOME/.config/dotfiles/linux/features/swaync/control-center.sh record get"
         },
         {
-          "label": "󰌾",
-          "command": "sh -c 'swaync-client -cp; loginctl lock-session'"
+          "label": "⏻",
+          "command": "sh -c 'swaync-client -cp; $HOME/.config/dotfiles/linux/features/power/menu.sh'"
         },
         {
           "label": "󰸉",
