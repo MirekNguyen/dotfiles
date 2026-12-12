@@ -34,6 +34,10 @@ If unsure whether something persists, ask.
 
 ## Keep it simple
 
+- After installing an Arch package with pacman or yay, add it to the matching
+  official repo or AUR section of `linux/packages.txt` if it isn't listed.
+  Skip automatically installed dependencies. Verify with `linux/packages.sh diff`.
+
 - Prefer a small, plain function over configurable or clever code. Don't add
   guards, fallbacks or abstractions for cases that don't happen.
 - Few code comments: only where the code can't explain itself.
