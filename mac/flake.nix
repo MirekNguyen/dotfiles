@@ -280,14 +280,11 @@
             "viceverse-cz/serein/serein"
             "affine"
             "android-commandlinetools"
-            "appflowy"
             "codex"
             "igolz/tap/immich-gallery"
             "jump-desktop"
             "l0ng-ai/tap/openidea"
-            "ladybird"
             "localsend"
-            "majorfi/tap/findich"
             "pdfcraft"
           ];
           # masApps = {
@@ -380,7 +377,6 @@
                   "igolz/tap/immich-gallery"
                   "l0ng-ai/tap/openidea"
                   "libracoder/kiri/kiri"
-                  "majorfi/tap/findich"
                   "nolight132/tap/sonora"
                   "viceverse-cz/serein/serein"
                 ];
