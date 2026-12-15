@@ -15,6 +15,7 @@ alias lla='eza -g -la'
 alias l='eza -g -la'
 
 # ssh, mount
+alias cloud='cd "$HOME/.local/cloud"'
 alias sshlx='ssh-servers.sh "$HOME"/.local/secrets/work-servers.json'
 alias sshs='ssh-servers.sh "$HOME"/.local/secrets/home-servers.json'
 alias mnt='smb-servers.sh "$HOME"/.local/secrets/smb-servers.json'
