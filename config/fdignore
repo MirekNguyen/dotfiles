@@ -82,3 +82,5 @@ dyad-apps/*/*
 .steam
 **/hymission/build
 .local/cloud/*
+.kiri
+.codex
