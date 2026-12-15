@@ -41,8 +41,6 @@ __pycache__
 .colima
 .azure
 .github
-.orbstack
-OrbStack
 
 /* Apple */
 Movies
@@ -68,8 +66,6 @@ nvim-db
 !.config/opencode
 .local/vm/*
 .local/mount/onedrive/*
-.local/cloud/study/*
-.local/cloud/study-backup/*
 
 Alfred.alfredpreferences
 .local/photos
@@ -85,3 +81,4 @@ dyad-apps/*/*
 .nv
 .steam
 **/hymission/build
+.local/cloud/*
