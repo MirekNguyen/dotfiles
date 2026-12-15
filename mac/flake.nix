@@ -6,6 +6,7 @@
     nix-darwin.url = "github:LnL7/nix-darwin";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
+    nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/7.0.14";
   };
 
   outputs = inputs@{ self, nix-darwin, nixpkgs, nix-homebrew }:
@@ -15,6 +16,22 @@
       username = "mireknguyen";
 
       configuration = { pkgs, ... }: {
+        # nix-homebrew runs brew as this user through sudo, without the login environment.
+        environment.etc."homebrew-activation.env".text = ''
+          HOMEBREW_XDG_CONFIG_HOME=/Users/${username}/.config/nix-homebrew
+        '';
+        security.sudo.extraConfig = ''
+          Defaults>${username} env_file="/etc/homebrew-activation.env"
+        '';
+        launchd.user.envVariables = {
+          XDG_CONFIG_HOME = "/Users/${username}/.config";
+          XDG_STATE_HOME = "/Users/${username}/.local/state";
+          DOCKER_CONFIG = "/Users/${username}/.config/docker";
+          COPILOT_HOME = "/Users/${username}/.local/share/copilot";
+          AZURE_CONFIG_DIR = "/Users/${username}/.config/azure";
+          CODEX_HOME = "/Users/${username}/.local/share/codex";
+          CONTINUE_GLOBAL_DIR = "/Users/${username}/.local/share/continue";
+        };
         environment.systemPackages =
           [
             pkgs.bat
@@ -38,21 +55,25 @@
             pkgs.lua
             pkgs.go
             pkgs.nodejs
-            # pkgs.openconnect
             pkgs.pnpm
             pkgs.ripgrep
             pkgs.age
             pkgs.sops
-            # pkgs.spicetify-cli
             pkgs.starship
             pkgs.stow
             pkgs.wget
             pkgs.yazi
             pkgs.terraform
             pkgs.bun
-            pkgs.opencode
           ];
         system.defaults = {
+          # Tinycast keeps fallback choices outside its synced settings file.
+          CustomUserPreferences."com.abueammar.tinycast".disabledFallbacks = [
+            "command:ai-chat"
+            "command:search-files"
+            "command:run-shell-command"
+            "command:define"
+          ];
           dock = {
             autohide = true;
             orientation = "left";
@@ -152,9 +173,20 @@
             "shivammathur/extensions"
             "shivammathur/php"
             "hashicorp/tap"
+            "anomalyco/tap"
+            "casavargas/tap"
+            "gromgit/fuse"
+            "igolz/tap"
+            "kartax/tap"
+            "l0ng-ai/tap"
+            "libracoder/kiri"
+            "majorfi/tap"
+            "nolight132/tap"
+            "viceverse-cz/serein"
           ];
           brews = [
             "agent-browser"
+            "rclone"
             # "aicommits"
             "composer"
             "fish"
@@ -163,8 +195,8 @@
             "mpv"
             "neovim"
             "shivammathur/php/php@7.4"
-            # "shivammathur/php/php@5.6"
-            # "shivammathur/extensions/mcrypt@5.6"
+            "shivammathur/php/php@5.6"
+            "shivammathur/extensions/mcrypt@5.6"
             # "switchaudio-osx"
             "felixkratz/formulae/sketchybar"
             "vpn-slice"
@@ -182,10 +214,23 @@
             "mas"
             "helm"
             "gromgit/fuse/sshfs-mac"
+            "rust"
+            "anomalyco/tap/opencode-v2"
+            "libpq"
+            "libtiff"
+            "node"
+            "openjdk@17"
+            "openssl@4"
+            "pake"
+            "pngpaste"
+            "sshuttle"
+            "xcodegen"
           ];
           casks = [
             "nikitabobko/tap/aerospace"
-            "alfred"
+            "tinycast"
+            "casavargas/tap/nimbus"
+            "chatgpt"
             # "altserver"
             "appcleaner"
             "kitty"
@@ -193,7 +238,6 @@
             "phpstorm"
             "sf-symbols"
             "spotify"
-            "orbstack"
             # "krita"
             # "jellyfin-media-player"
             # "logi-options+"
@@ -203,36 +247,52 @@
             "microsoft-outlook"
             # "betterdisplay"
             # "visual-studio-code"
-            "microsoft-word"
-            "microsoft-excel"
-            "microsoft-powerpoint"
+            # "microsoft-word"
+            # "microsoft-excel"
+            # "microsoft-powerpoint"
             # "transmit"
             "moonlight"
             # "figma"
-            # "whatsapp"
+            "whatsapp"
             "steam"
-            # "google-chrome"
             # "unity"
             # "unity-hub"
             # "blender"
             # "yaak"
-            "discord"
             # "dyad"
             # "nordvpn"
             # "notion"
-            # "windows-app"
             # "mos"
             # "keyboardcleantool"
-            # "shottr"
+            "shottr"
             # "swift-quit"
             "vorssaint"
             # "zen"
             "helium-browser"
             "rustdesk"
+            "deckcraft"
+            "gridcraft"
+            "photocraft"
+            "wordcraft"
+            "macfuse"
+            "libracoder/kiri/kiri"
+            "nolight132/tap/sonora"
+            "viceverse-cz/serein/serein"
+            "affine"
+            "android-commandlinetools"
+            "appflowy"
+            "codex"
+            "igolz/tap/immich-gallery"
+            "jump-desktop"
+            "l0ng-ai/tap/openidea"
+            "ladybird"
+            "localsend"
+            "majorfi/tap/findich"
+            "pdfcraft"
           ];
-          masApps = {
-            "Menu Bar Controller for Sonos" = 6749351423;
-          };
+          # masApps = {
+          #   "Menu Bar Controller for Sonos" = 6749351423;
+          # };
           # Extra untracked apps
           # - CrossOver
           # - Final Cut Pro
@@ -295,6 +355,16 @@
                   "shivammathur/php"
                   "hashicorp/tap"
                   "oven-sh/bun"
+                  "anomalyco/tap"
+                  "casavargas/tap"
+                  "gromgit/fuse"
+                  "igolz/tap"
+                  "kartax/tap"
+                  "l0ng-ai/tap"
+                  "libracoder/kiri"
+                  "majorfi/tap"
+                  "nolight132/tap"
+                  "viceverse-cz/serein"
                 ];
                 formulae = [
                   "shivammathur/php/php@7.4"
@@ -302,9 +372,17 @@
                   "shivammathur/extensions/mcrypt@5.6"
                   "felixkratz/formulae/sketchybar"
                   "oven-sh/bun/bun"
+                  "anomalyco/tap/opencode-v2"
+                  "gromgit/fuse/sshfs-mac"
                 ];
                 casks = [
                   "nikitabobko/tap/aerospace"
+                  "igolz/tap/immich-gallery"
+                  "l0ng-ai/tap/openidea"
+                  "libracoder/kiri/kiri"
+                  "majorfi/tap/findich"
+                  "nolight132/tap/sonora"
+                  "viceverse-cz/serein/serein"
                 ];
                 commands = [ ];
               };
