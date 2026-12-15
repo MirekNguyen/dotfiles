@@ -74,7 +74,8 @@ gnome-keyring                 # Secret Service for apps such as AFFiNE
 
 # --- Fonts -------------------------------------------------------------------
 otf-font-awesome              # waybar icons
-ttf-iosevka-nerd              # terminal and bar font
+ttc-iosevka                   # Kitty and WezTerm
+ttf-iosevka-nerd              # terminal and desktop icons
 noto-fonts                    # most scripts and symbols; also the system-ui font
 noto-fonts-cjk                # Chinese, Japanese, Korean
 noto-fonts-emoji              # color emoji
@@ -118,7 +119,8 @@ git-delta                     # diff pager
 lazygit
 github-cli                    # gh
 opencode                      # coding agent
-npm                           # for aicommit2 (lazygit commit messages), see linux/docs/SETUP.md
+npm                           # aicommit2 and agent-browser
+bun                           # bunx for OpenCode MCP servers
 
 # --- VPN ---------------------------------------------------------------------
 wireguard-tools               # wg-quick, home VPN

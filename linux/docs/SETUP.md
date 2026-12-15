@@ -300,11 +300,11 @@ sudo systemctl enable --now avahi-daemon
 
 ## 7. Outside pacman
 
-- aicommit2, used by lazygit for commit messages. npm installs into
+- aicommit2 for lazygit and Agent Browser for OpenCode. npm installs into
   `~/.local/share/npm` (see `config/npm`):
 
   ```sh
-  npm install -g aicommit2
+  npm install -g aicommit2 agent-browser
   ```
 
 - SpotX, the Spotify ad blocker. It patches the files in `/opt/spotify`, so

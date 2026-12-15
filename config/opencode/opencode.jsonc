@@ -57,12 +57,9 @@
       "type": "local",
       "enabled": true,
       "command": [
-        "/opt/homebrew/bin/agent-browser",
-        "mcp",
-        "--config",
-        "{env:HOME}/.config/agent-browser/config.json",
-        "--tools",
-        "core"
+        "sh",
+        "-c",
+        "if [ -x /usr/bin/helium-browser ]; then export AGENT_BROWSER_EXECUTABLE_PATH=/usr/bin/helium-browser; fi; exec agent-browser mcp --config \"$HOME/.config/agent-browser/config.json\" --tools core"
       ]
     },
     "context7": {
