@@ -1,0 +1,68 @@
+{
+  "general": {
+    "launcherShortcut": "cmd+space",
+    "showInMenuBar": false,
+    "popToRootSeconds": 0,
+    "supportReminders": false
+  },
+  "appearance": {
+    "theme": "dark",
+    "animations": false,
+    "interfaceSize": "standard",
+    "compactMode": true,
+    "compactBarCommands": []
+  },
+  "search": {
+    "showsSuggestions": false
+  },
+  "commands": {
+    "enabled": false,
+    "builtIn": {
+      "define": { "showInLauncher": false },
+      "about": { "showInLauncher": false },
+      "support": { "showInLauncher": false },
+      "check-for-updates": { "showInLauncher": false },
+      "import-from-raycast": { "showInLauncher": false },
+      "open-camera": { "showInLauncher": false }
+    }
+  },
+  "emoji": {
+    "commands": {
+      "search-emoji": { "showInLauncher": false }
+    }
+  },
+  "ai": { "enabled": false },
+  "appleShortcuts": { "enabled": false },
+  "extensions": { "showInLauncher": false },
+  "notes": { "enabled": false },
+  "navigation": { "enabled": false },
+  "windowManagement": { "enabled": false },
+  "systemSettings": {
+    "enabled": false
+  },
+  "systemActions": {
+    "enabled": true,
+    "actions": {
+      "dismiss-notifications": {
+        "alias": "notclear",
+        "shortcut": "ctrl+option+cmd+k",
+        "showInLauncher": true
+      }
+    }
+  },
+  "quicklinks": {
+    "enabled": true,
+    "showInLauncher": true,
+    "opensNewWindow": false
+  },
+  "clipboard": {
+    "enabled": true,
+    "defaultAction": "copy",
+    "commands": {
+      "clipboard-history": {
+        "shortcut": "option+shift+cmd+c",
+        "showInLauncher": true
+      }
+    }
+  }
+}
