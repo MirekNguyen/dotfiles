@@ -57,11 +57,20 @@ if ! "${STOW[@]}" --restow --dir "$REPO" --target "$HOME/.config" config; then
 fi
 ok "config/ linked"
 
+# Nimbus edits rclone.conf and other remotes may contain credentials.
+# Seed a private copy rather than linking a mutable credentials file into Git.
+rclone_dir="${XDG_CONFIG_HOME:-$HOME/.config}/rclone"
+if [ ! -e "$rclone_dir/rclone.conf" ] && [ ! -L "$rclone_dir/rclone.conf" ]; then
+  mkdir -p "$rclone_dir"
+  install -m 600 "$REPO/apps/nimbus/rclone.conf" "$rclone_dir/rclone.conf"
+  ok "Home NAS configured for Nimbus"
+fi
+
 # --- extra symlinks ----------------------------------------------------------
 # Things that cannot live in the public repo but still belong at a fixed path.
 # ~/.local/secrets is machine-local: restore it from your password manager or
 # another machine before the first run.
-link "$HOME/Library/Mobile Documents/com~apple~CloudDocs" "$HOME/.local/cloud"
+link "$HOME/Library/CloudStorage/Nimbus-HomeNAS" "$HOME/.local/cloud"
 link "$HOME/.local/secrets/work-vpn"                      "$HOME/.config/work-vpn"
 
 # ssh_config is assembled from two Include'd fragments: the personal half is
