@@ -1,11 +1,17 @@
 export PATH="$HOME"/.config/dotfiles/scripts:"$HOME"/.local/bin:/opt/homebrew/bin:$PATH
 
-export XDG_CONFIG_HOME="$HOME/.config"
-export XDG_DATA_HOME="$HOME/.local/share"
-export XDG_CACHE_HOME="$HOME/.cache"
-export XDG_STATE_HOME="$HOME/.local/log"
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
 export EDITOR="nvim"
+export AZURE_CONFIG_DIR="${AZURE_CONFIG_DIR:-$XDG_CONFIG_HOME/azure}"
+export CONTINUE_GLOBAL_DIR="${CONTINUE_GLOBAL_DIR:-$XDG_DATA_HOME/continue}"
+export COPILOT_HOME="${COPILOT_HOME:-$XDG_DATA_HOME/copilot}"
+if [[ -z "$CODEX_HOME" && -d "$XDG_DATA_HOME/codex" ]]; then
+  export CODEX_HOME="$XDG_DATA_HOME/codex"
+fi
 export MANPAGER="sh -c 'col -bx | bat --theme=gruvbox-dark -l man -p'"
 export TERM="xterm-256color"
 export LS_COLORS="di=36"
