@@ -1,0 +1,6 @@
+[flags]
+basic = true
+
+[processes]
+default_grouped = true
+default_memory_value = true
