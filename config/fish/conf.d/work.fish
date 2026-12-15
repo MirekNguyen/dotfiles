@@ -36,13 +36,16 @@ function __work_dns_down
 end
 
 function work-vpn-connect
+    # macOS only allows utunN names; DNS there doesn't need the interface.
+    set -l iface_opt
+    test (uname) = Darwin; or set iface_opt --interface=o2vpn
     echo $WORK_VPN_PASSWORD | sudo openconnect \
-        --background \
         --passwd-on-stdin \
+        --background \
         --no-dtls \
         --base-mtu=1200 \
         --reconnect-timeout=60 \
-        --interface=o2vpn \
+        $iface_opt \
         -c "$HOME/.local/secrets/o2-cz.p12" \
         -s "vpn-slice 10.0.0.0/8 172.26.193.0/24 > /dev/null 2>&1" \
         --servercert pin-sha256:OE43OObPFtjQnefwlZt2qxihd+wjFX+Md33RinqTbwY= \
