@@ -6,6 +6,11 @@
     "prune": true,
     "reserved": 10000
   },
+  "enabled_providers": [
+    "github-copilot",
+    "o2cz-litellm",
+    "openai"
+  ],
   "provider": {
     // "litellm-o2cz-public": {
     //   "npm": "@ai-sdk/openai-compatible",
@@ -50,17 +55,15 @@
   "mcp": {
     "agent-browser": {
       "type": "local",
-      "enabled": false,
+      "enabled": true,
       "command": [
         "/opt/homebrew/bin/agent-browser",
         "mcp",
+        "--config",
+        "{env:HOME}/.config/agent-browser/config.json",
         "--tools",
         "core"
-      ],
-      "environment": {
-        "AGENT_BROWSER_CONFIG": "~/.config/agent-browser/config.json",
-        "AGENT_BROWSER_EXECUTABLE_PATH": "/Applications/Helium.app/Contents/MacOS/Helium"
-      }
+      ]
     },
     "context7": {
       "type": "remote",
@@ -70,6 +73,11 @@
       },
       "enabled": true
     },
+    // "o2-ui-mcp-server": {
+    //   "type": "remote",
+    //   "url": "http://mcp.lxappssd401.ux.to2cz.cz/",
+    //   "enabled": true
+    // },
     "o2-mcp-server": {
       "type": "local",
       "command": [
@@ -102,7 +110,7 @@
         "DOKPLOY_URL": "https://app.mirekng.com",
         "DOKPLOY_API_KEY": "{env:DOKPLOY_API_KEY}"
       },
-      "enabled": false
+      "enabled": true
     }
   },
   "permission": {
