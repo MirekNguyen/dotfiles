@@ -314,5 +314,5 @@ sudo systemctl enable --now avahi-daemon
   bash <(curl -sSL https://spotx-official.github.io/run.sh)
   ```
 
-- AppImages in `~/Applications` (downloaded by hand): Eden and citron
-  (Switch emulators), NX Optimizer, Gemini Desktop.
+- AppImages in `~/Applications` (downloaded by hand): citron
+  (Switch emulator), NX Optimizer, Gemini Desktop.

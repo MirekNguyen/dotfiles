@@ -175,7 +175,6 @@ waytator                      # annotate screenshots from the Edit notification
 mimick                        # back up and browse photos on Immich
 mousam                        # current weather and forecast
 affine-bin
-appflowy-bin
 localsend-bin                 # AirDrop replacement
 rustdesk-bin
 sonora-bin
